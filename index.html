@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>SNIPER V6.1 FIX2</title>
+</head>
+<body style="background:#08111f;color:#fff;font-family:Arial;padding:20px">
+
+<h1>SNIPER V6.1 (SEM ERRO VERCEL)</h1>
+<button onclick="load()">Buscar jogos</button>
+
+<div id="out" style="margin-top:20px"></div>
+
+<script>
+async function load(){
+ const r = await fetch('/api/games');
+ const d = await r.json();
+
+ document.getElementById("out").innerHTML =
+  d.games.map(g=>g.home+" x "+g.away).join("<br>");
+}
+</script>
+
+</body>
+</html>
